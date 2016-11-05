@@ -1,16 +1,22 @@
-Introdução
+# Introdução
 
-Este documento é uma referência sobre o cluster abacus. A finalidade desse documento é informar usuários e administradores do sistema sobre as capacidades e serviços do cluster, e capacitá-los a tomar decisões consistentes para o bom funcionamento do ambiente.
+Este documento é uma referência sobre o cluster _abacus_. A finalidade desse documento é informar usuários e administradores do sistema sobre as capacidades e serviços do cluster, e capacitá-los a tomar decisões consistentes para o bom funcionamento do ambiente.
 
-Se você é um usuário interessado em rodar simulações, leia principalmente as seções Acesso para acesso remoto e Programação Paralela e Distribuída para execução de programas.
+Se você é um usuário interessado em rodar simulações, leia principalmente as seções [[Acesso remoto]] e [[Programação Paralela e Distribuída]] para execução de programas.
 
 As máquinas do cluster ficam fisicamente localizadas na sala 117 do Departamento de Zoologia (Instituto de Biociências/USP). O acesso a essa sala é restrito por motivos de segurança.
-Equipe
 
-A instalação do cluster foi feita por Tiago Sobreira e Fernando Portella de Luna Marques. A administração do cluster é feita por:
-Andre Chalom (andrechalom@gmail.com)
-Fernando P.L. Marques (fernando@ib.usp.br)
-Paulo Inácio Knegt López de Prado (prado@ib.usp.br)
+## Equipe
+
+A instalação do cluster foi feita por Tiago Sobreira e Fernando Portella de Luna Marques.
+
+A administração do cluster é feita por:
+* Andre Chalom (andrechalom@gmail.com)
+* Fernando P.L. Marques (fernando@ib.usp.br)
+* Paulo Inácio Knegt López de Prado (prado@ib.usp.br)
+
+Com a colaboração de Renato Mendes e Mali Salles.
+
 Acesso externo
 
 O cluster abacus pode ser acessado através do IP 143.107.247.85. Não existe um nome em registros de DNS para ele. É possível tunelar uma conexão de X para usar aplicativos gráficos no master.
