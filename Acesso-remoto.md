@@ -15,6 +15,9 @@ O acesso remoto do usuário root não é permitido, se você tem acesso a root s
 
 O upload de arquivos pode ser feito por protocolo **sftp**, por **rsync** ou **scp**, pela porta 22.
 
+**Importante:**
+O cluster abacus é composto por um servidor ”master” denominado abacus e 24 nós numerados de abacus0000 a abacus0023. Não é possível para um usuário externo se conectar diretamente a um nó. É necessário se conectar ao master, e do master, se conectar nos nós. Lembre-se de que o código pesado deve ser executado nos nós, para não comprometer o acesso dos outros usuários!
+
 ## Trocando sua senha
 
 Para alterar a senha com a qual você acessa o cluster, se logue no abacus (master) e use o comando **passwd**.
