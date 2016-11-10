@@ -2,7 +2,7 @@
 
 Este documento é uma referência sobre o cluster _abacus_. A finalidade desse documento é informar usuários e administradores do sistema sobre as capacidades e serviços do cluster, e capacitá-los a tomar decisões consistentes para o bom funcionamento do ambiente.
 
-Se você é um usuário interessado em rodar simulações, leia principalmente as seções [[Acesso remoto]] e [[Programação Paralela e Distribuída]] para execução de programas. Se você é um administrador do sistema, leia a [[Documentação técnica]] e [[Documentação PXE]].
+Se você é um usuário interessado em rodar simulações, leia principalmente as seções [[Acesso remoto]] e [[Programação Paralela e Distribuída]] para execução de programas. Se você é um administrador do sistema, leia a [[Documentação técnica]] e [[Documentação PXE]]. O status das máquinas pode ser consultado neste [issue](../../issues/4).
 
 As máquinas do cluster ficam fisicamente localizadas na sala 117 do Departamento de Zoologia (Instituto de Biociências/USP). O acesso a essa sala é restrito por motivos de segurança.
 
