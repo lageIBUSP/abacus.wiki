@@ -15,6 +15,8 @@ rede a partir do master. Para isso, usamos o PXE. A ideia geral é:
 ## Configuração do cliente:
 O cliente precisa ter uma opção de network boot habilitada na BIOS, acima das opções de boot locais. Em alguns nós também foi necessário habilitar a ["LAN Option ROM"](https://forum-en.msi.com/index.php?topic=262942.0).
 
+Como todos os nós compartilham a mesma imagem, todos inicializam seu hostname como "abacus-pxe". Foi criado um script para renomear cada nó baseado no seu IP, que é executado automaticamente durante a sequência de boot (**gethname**).
+
 ## Configuração do servidor:
 
 1- Servidor de DHCP / TFTP
