@@ -45,6 +45,11 @@ atribuição de IP pelo DHCP.
 Feito por apt-get, normalmente. **Importante:**
 Quando o kernel for atualizado, é necessário copiar os novos initrd e vmlinuz para o diretório /var/lib/tftpboot, e reconfigurar o arquivo "default" para apontar para os novos vmlinuz-* initrd.img-*
 
+5- Logs:
+
+Para evitar que todos os nós tentem escrever nos mesmos arquivos, os logs de sistema estão em diretórios chamados
+/var/log/abacus0000-...23. A configuração para que cada nó escreva no lugar correto é dada pelo arquivo  /etc/rsyslog.d/10-perhostname.conf. A rotação de logs é gerenciada pelo master.
+
 Fonte principal de documentação:
 * https://help.ubuntu.com/community/DisklessUbuntuHowto
 
