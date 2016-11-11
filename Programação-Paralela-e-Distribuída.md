@@ -35,40 +35,50 @@ Veja um exemplo rudimentar no arquivo /usr/local/share/examples_mpi/hello.c.
 
 Se o código do seu programa em C/C++ está escrito usando chamadas do MPI, a tarefa de compilar e executar o programa é bem simples. Verifique quais nós estão disponíveis para uso (usando o script cluster_stat), e edite um arquivo contendo quais máquinas você quer usar. Por exemplo,
 
-`user@abacus:~$ cat mpd.hosts`
-`abacus0000:3`
-`abacus0001:4`
-`abacus0002:2`
-`#abacus0003:8`
+```bash
+user@abacus:~$ cat mpd.hosts
+abacus0000:3
+abacus0001:4
+abacus0002:2
+#abacus0003:8
+```
 
 Os números depois dos dois pontos indicam quantos processos serão iniciados em cada máquina. Assim, o total de processos que pode ser iniciado é 9. Se um servidor não estiver listado nesse arquivo, ou estiver comentado (com # antes do nome) ele não vai receber nenhum processo. **NUNCA** inclua o master (abacus) nesta lista!
 
 Para compilar um programa no cluster, simplesmente use o “wrapper” mpicc ao invés do gcc:
 
-`user@abacus:~$ cp /usr/local/share/examples_mpi/hello.c hello.c`
-`user@abacus:~$ mpicc hello.c -o hello`
+```bash
+user@abacus:~$ cp /usr/local/share/examples_mpi/hello.c hello.c
+user@abacus:~$ mpicc hello.c -o hello
+```
 
 Para rodar um programa, primeiro inicie o mpd nas máquinas que você vai usar.
 
-`user@abacus:~$ mpdboot -n 4 -f mpd.hosts`
+```bash
+user@abacus:~$ mpdboot -n 4 -f mpd.hosts
+```
 
 O número usado na opção -n é o número de nós onde o mpd vai ser iniciado. Se você estiver rodando isso a partir de um nó que não vai ser usado pelo programa, inclua esse nó na conta. Neste exemplo, estamos ligando o mpd nos 3 nós (abacus0000 a abacus0002) que vamos usar, e no master; portanto, n vale 4.
 
 Enfim, rode o programa usando mpirun:
 
-`user@abacus:~$ mpirun -machinefile mpd.hosts -np 9 ./hello`
-`Process 0 on abacus0000 out of 9`
-`Process 2 on abacus0000 out of 9`
-`Process 1 on abacus0000 out of 9`
-`Process 8 on abacus0002 out of 9`
-`Process 5 on abacus0001 out of 9`
-`Process 6 on abacus0001 out of 9`
-`Process 4 on abacus0001 out of 9`
-`Process 7 on abacus0002 out of 9`
-`Process 3 on abacus0001 out of 9`
+```bash
+user@abacus:~$ mpirun -machinefile mpd.hosts -np 9 ./hello
+Process 0 on abacus0000 out of 9
+Process 2 on abacus0000 out of 9
+Process 1 on abacus0000 out of 9
+Process 8 on abacus0002 out of 9
+Process 5 on abacus0001 out of 9
+Process 6 on abacus0001 out of 9
+Process 4 on abacus0001 out of 9
+Process 7 on abacus0002 out of 9
+Process 3 on abacus0001 out of 9
+```
 
 O argumento -np aqui indica o número de processos que vai ser iniciado. Note que (1) o número de processos deve ser menor ou igual ao máximo disponível pelo arquivo mpd.hosts, (2) a configuração -machinefile deve aparecer na linha de comando antes de -np.
 
 Por fim, depois de finalizar a simulação, não se esqueça de executar o comando para limpar os recursos compartilhados:
 
-`user@abacus:~$ mpdallexit`
+```bash
+user@abacus:~$ mpdallexit
+```
