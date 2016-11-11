@@ -45,6 +45,14 @@ abacus0002:2
 
 Os números depois dos dois pontos indicam quantos processos serão iniciados em cada máquina. Assim, o total de processos que pode ser iniciado é 9. Se um servidor não estiver listado nesse arquivo, ou estiver comentado (com # antes do nome) ele não vai receber nenhum processo. **NUNCA** inclua o master (abacus) nesta lista!
 
+Além disso, você precisa criar um arquivo chamado .mpd.conf com uma palavra secreta. Por exemplo
+
+```bash
+echo "MPD_SECRETWORD=muitosecreto" >> ~/.mpd.conf
+chmod 0600 ~/.mpd.conf
+```
+
+Substitua "muitosecreto" por algum outro segredo!
 Para compilar um programa no cluster, simplesmente use o “wrapper” mpicc ao invés do gcc:
 
 ```bash
