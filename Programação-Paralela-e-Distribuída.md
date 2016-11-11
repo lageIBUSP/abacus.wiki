@@ -82,3 +82,40 @@ Por fim, depois de finalizar a simulação, não se esqueça de executar o coman
 ```bash
 user@abacus:~$ mpdallexit
 ```
+
+
+# Programação paralela em R
+
+A forma mais simples de usar programação paralela em R é usar a biblioteca "parallel" (que já vem instalada por padrão no R). Ela implementa uma série de protocolos para criar "clusters", aqui vamos nos focar no tipo "PSOCK".
+
+Você pode criar um "cluster" especificando a lista de hosts que você quer usar; mas isso só vai ligar um processo em cada host. Para usar um arquivo no formato do "mpd.hosts" descrito acima, use a função "machinefile" do pacote "pse":
+
+```R
+library(pse)
+library(parallel)
+cl = makePSOCKcluster(machinefile("mpd.hosts"))
+```
+
+A forma mais simples de executar código distribuído é usando as funções "clusterCall" ou "parSapply" (e suas "irmãs" como o parLapply):
+
+```R
+ret1 <- clusterCall(cl,rnorm,100,0,1)
+parSapply(cl,ret1,summary)
+```
+
+Para que um objeto esteja disponível em todos os nós, é necessário exporta-lo antes:
+
+```R
+xx<- seq(0,100,.1)
+clusterExport(cl,"xx")
+ret2<-clusterCall(cl, function(y) xx + y, 10)
+parSapply(cl,ret2,summary)
+```
+
+Finalmente, é importante encerrar o uso dos recursos antes de encerrar a sessão.
+
+```R
+stopCluster(cl)
+```
+
+Veja mais informações na vinheta da biblioteca "parallel".
