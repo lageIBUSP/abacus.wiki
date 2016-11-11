@@ -46,9 +46,9 @@ Feito por apt-get, normalmente. **Importante:**
 Quando o kernel for atualizado, é necessário copiar os novos initrd e vmlinuz para o diretório /var/lib/tftpboot, e reconfigurar o arquivo "default" para apontar para os novos vmlinuz-* initrd.img-*
 
 Fonte principal de documentação:
-https://help.ubuntu.com/community/DisklessUbuntuHowto
+* https://help.ubuntu.com/community/DisklessUbuntuHowto
 
 Outros tutoriais:
-http://web.mst.edu/~vojtat/pegasus/administration/
-https://wiki.archlinux.org/index.php/PXE
-https://help.ubuntu.com/community/PXEInstallServer
+* http://web.mst.edu/~vojtat/pegasus/administration/
+* https://wiki.archlinux.org/index.php/PXE
+* https://help.ubuntu.com/community/PXEInstallServer
