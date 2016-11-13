@@ -6,7 +6,7 @@ Este documento é uma referência sobre o cluster _abacus_. A finalidade desse d
 
 * Se você é um administrador do sistema, leia a [[Documentação técnica]] e [[Documentação PXE]]. 
 
-* O status das máquinas pode ser consultado neste [issue](../../issues/4).
+* O status das máquinas pode ser consultado neste [issue](../issues/4).
 
 * Nós escrevemos alguns scripts para facilitar o uso do cluster. Veja a descrição deles na página [[Scripts]].
 
