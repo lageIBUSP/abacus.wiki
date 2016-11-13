@@ -1,4 +1,4 @@
-O cluster abacus pode ser acessado como http://ibabacus.duckdns.org/ ou através do IP 143.107.247.85. Se o seu nome de usuário é "foo", você pode se conectar com o comando
+O cluster abacus pode ser acessado como `ibabacus.duckdns.org` ou através do IP 143.107.247.85. Se o seu nome de usuário é "foo", você pode se conectar com o comando
 
 `ssh foo@143.107.247.85`
 
