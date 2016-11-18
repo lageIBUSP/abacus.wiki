@@ -10,7 +10,7 @@ Este documento é uma referência sobre o cluster _abacus_. A finalidade desse d
 
 * Nós escrevemos alguns scripts para facilitar o uso do cluster. Veja a descrição deles na página [[Scripts]].
 
-As máquinas do cluster ficam fisicamente localizadas na sala 117 do Departamento de Zoologia (Instituto de Biociências/USP). O acesso a essa sala é restrito por motivos de segurança.
+As máquinas do cluster ficam fisicamente localizadas na sala 107 do Departamento de Zoologia (Instituto de Biociências/USP). O acesso a essa sala é restrito por motivos de segurança.
 
 ## Equipe
 
