@@ -26,3 +26,5 @@ O script wake facilita o uso do Wake On Lan, enviando um comando para ligar os n
 **Exemplo:**
 
 `wake 5-7 # "Acorda" os nós 5 a 7`
+
+**Nota:** a funcionalidade de Wake on LAN só funciona se o computador tiver sido desligado corretamente antes. Em caso de desligamento da fonte ou queda de eletricidade por longo período, é necessário ligar os computadores por meio de acesso físico.
