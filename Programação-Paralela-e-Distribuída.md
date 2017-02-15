@@ -1,17 +1,17 @@
 # Introdução
 O uso básico do cluster envolve rodar simulações escritas em C/C++ ou R e o uso de outras ferramentas de simulação e análise de dados.
 
-Uma forma eficiente de gerenciar execuções em vários nós é usando o padrão de Message Passing Interface (MPI), implementado pelo MPICH2 e utilizado em R pelos pacotes Rmpi ou **paralell*. Usar MPI tem as seguintes vantagens:
+Uma forma eficiente de gerenciar execuções em vários nós é usando o padrão de Message Passing Interface (MPI), implementado pelo MPICH e utilizado em R pelos pacotes Rmpi ou **paralell*. Usar MPI tem as seguintes vantagens:
 
 * **Padronização:** MPI é um padrão vastamente utilizado em computação de alta performance.
 * **Portabilidade:** Códigos escritos para executar em MPI não precisam ser modificados para rodar em outras arquiteturas, ou se a arquitetura deste cluster foi alterada (os administradores precisam atualizar a configuração apenas uma vez).
 * **Performance:** Um programa que aproveite as vantagens do MPI vai executar mais rápido do que distribuir o código em vários nós “na mão”.
-* **Agendamento:** Embora o padrão MPI em si não permita o gerenciamento de recursos ENTRE jobs (apenas dentro de um mesmo processo), existem gerenciadores de recursos que podem ser usados para gerenciar o trabalho de vários usuários, disponibilizando recursos dos nós livres e monitorando a execução do trabalho. Não há nenhum agendador em execução no momento, mas em algum momento futuro eles serão instalados. SLURM e o Open Grid Scheduler são candidatos promissores.
+* **Agendamento:** Embora o padrão MPI em si não permita o gerenciamento de recursos ENTRE jobs (apenas dentro de um mesmo processo), existem gerenciadores de recursos que podem ser usados para gerenciar o trabalho de vários usuários, disponibilizando recursos dos nós livres e monitorando a execução do trabalho. Não há nenhum agendador em execução no momento, mas em algum momento futuro eles podem ser instalados. SLURM e o Open Grid Scheduler são candidatos promissores.
 
 # Uso responsável de recursos
 
 O cluster *abacus*, no momento, não possui cotas de uso de memória, cpu ou espaço em disco. No entanto, lembre-se sempre que ele é um recurso compartilhado por muitos usuários, portanto use sempre os recursos de forma responsável, e lembre-se de liberar os recursos de volta ao fim do trabalho. Isso envolve:
-* Encerrar sessões de MPI (usando mpiallexit)
+* Encerrar sessões de R ou outros programas
 * Remover outputs de simulações do servidor
 * Verificar programas travados ou em loop
 
@@ -29,68 +29,45 @@ Programas em C/C++/Fortran precisam ser escritos de forma a identificar o códig
 
 Cada processo distribuído recebe um rank que o identifica. Um código que executa várias simulações independentes pode usar esse rank para “fatiar” o conjunto de entradas que deve usar (rodando 100 entradas em 2 nós, o nó 0 fica com as entradas 0-49 e o nó 1 com as 50-99. já com 4 nós, o nó 0 fica com as entradas 0-25, etc,etc). Já um programa que dependa do que está acontecendo em outros processos pode enviar e receber mensagens de status em diferentes formas.
 
-Veja um exemplo rudimentar no arquivo /usr/local/share/examples_mpi/hello.c.
+Veja um exemplo rudimentar no arquivo [hello_mpi.c](../../blob/master/testes/hello_mpi.c).
 
 ## Usando MPI para simulações em C/C++
 
-Se o código do seu programa em C/C++ está escrito usando chamadas do MPI, a tarefa de compilar e executar o programa é bem simples. Verifique quais nós estão disponíveis para uso (usando o script cluster_stat), e edite um arquivo contendo quais máquinas você quer usar. Por exemplo,
+Se o código do seu programa em C/C++ está escrito usando chamadas do MPI, a tarefa de compilar e executar o programa é bem simples. Simplesmente use o “wrapper” mpicc ao invés do gcc. Para baixar e compilar nosso programa de exemplo:
 
 ```bash
-user@abacus:~$ cat mpd.hosts
+user@abacus0001:~$ wget https://github.com/lageIBUSP/abacus/raw/master/testes/hello_mpi.c
+user@abacus0001:~$ mpicc hello_mpi.c -o hello
+```
+
+Depois, verifique quais nós estão disponíveis para uso (usando o script cluster_stat), e edite um arquivo contendo quais máquinas você quer usar. Por exemplo,
+
+```bash
+user@abacus0001:~$ cat mpi.hosts
 abacus0000:3
 abacus0001:4
 abacus0002:2
 #abacus0003:8
 ```
 
-Os números depois dos dois pontos indicam quantos processos serão iniciados em cada máquina. Assim, o total de processos que pode ser iniciado é 9. Se um servidor não estiver listado nesse arquivo, ou estiver comentado (com # antes do nome) ele não vai receber nenhum processo. **NUNCA** inclua o master (abacus) nesta lista!
-
-Além disso, você precisa criar um arquivo chamado .mpd.conf com uma palavra secreta. Por exemplo
-
-```bash
-echo "MPD_SECRETWORD=muitosecreto" >> ~/.mpd.conf
-chmod 0600 ~/.mpd.conf
-```
-
-Substitua "muitosecreto" por algum outro segredo!
-Para compilar um programa no cluster, simplesmente use o “wrapper” mpicc ao invés do gcc:
-
-```bash
-user@abacus:~$ cp /usr/local/share/examples_mpi/hello.c hello.c
-user@abacus:~$ mpicc hello.c -o hello
-```
-
-Para rodar um programa, primeiro inicie o mpd nas máquinas que você vai usar.
-
-```bash
-user@abacus:~$ mpdboot -n 4 -f mpd.hosts
-```
-
-O número usado na opção -n é o número de nós onde o mpd vai ser iniciado. Se você estiver rodando isso a partir de um nó que não vai ser usado pelo programa, inclua esse nó na conta. Neste exemplo, estamos ligando o mpd nos 3 nós (abacus0000 a abacus0002) que vamos usar, e no master; portanto, n vale 4.
+Os números depois dos dois pontos indicam quantos processos podem ser iniciados em cada máquina. Se você solicitar mais do que 9 processos, essa lista é "reciclada". Se um servidor não estiver listado nesse arquivo, ou estiver comentado (com # antes do nome) ele não vai receber nenhum processo. **NUNCA** inclua o master (abacus) nesta lista!
 
 Enfim, rode o programa usando mpirun:
 
 ```bash
-user@abacus:~$ mpirun -machinefile mpd.hosts -np 9 ./hello
-Process 0 on abacus0000 out of 9
-Process 2 on abacus0000 out of 9
-Process 1 on abacus0000 out of 9
-Process 8 on abacus0002 out of 9
-Process 5 on abacus0001 out of 9
-Process 6 on abacus0001 out of 9
-Process 4 on abacus0001 out of 9
-Process 7 on abacus0002 out of 9
-Process 3 on abacus0001 out of 9
+user@abacus0000:~$ mpirun --hostfile mpi.hosts -n 9 /home/user/hello
+hello MPI user: from process = 0 on machine=abacus0000, of NCPU=9 processes
+hello MPI user: from process = 4 on machine=abacus0001, of NCPU=9 processes
+hello MPI user: from process = 6 on machine=abacus0001, of NCPU=9 processes
+hello MPI user: from process = 3 on machine=abacus0001, of NCPU=9 processes
+hello MPI user: from process = 5 on machine=abacus0001, of NCPU=9 processes
+hello MPI user: from process = 1 on machine=abacus0000, of NCPU=9 processes
+hello MPI user: from process = 2 on machine=abacus0000, of NCPU=9 processes
+hello MPI user: from process = 8 on machine=abacus0002, of NCPU=9 processes
+hello MPI user: from process = 7 on machine=abacus0002, of NCPU=9 processes
 ```
 
-O argumento -np aqui indica o número de processos que vai ser iniciado. Note que (1) o número de processos deve ser menor ou igual ao máximo disponível pelo arquivo mpd.hosts, (2) a configuração -machinefile deve aparecer na linha de comando antes de -np.
-
-Por fim, depois de finalizar a simulação, não se esqueça de executar o comando para limpar os recursos compartilhados:
-
-```bash
-user@abacus:~$ mpdallexit
-```
-
+O argumento -n aqui indica o número de processos que vai ser iniciado. **Note que** o programa a ser executado (nosso "hello") deve estar na linha de comando depois dos parâmetros -n e --hostfile, e que o caminho para ele deve ser absoluto.
 
 # Programação paralela em R
 
@@ -101,7 +78,7 @@ Você pode criar um "cluster" especificando a lista de hosts que você quer usar
 ```R
 library(pse)
 library(parallel)
-cl = makePSOCKcluster(machinefile("mpd.hosts"))
+cl = makePSOCKcluster(machinefile("mpd.hosts")) (1) o número de processos deve ser menor ou igual ao máximo disponível pelo arquivo mpd.hosts, (2) a configuração --hostfile deve aparecer na linha de comando antes de -np.
 ```
 
 A forma mais simples de executar código distribuído é usando as funções "clusterCall" ou "parSapply" (e suas "irmãs" como o parLapply):
