@@ -104,4 +104,4 @@ Finalmente, é importante encerrar o uso dos recursos antes de encerrar a sessã
 stopCluster(cl)
 ```
 
-Veja mais informações na vinheta da biblioteca "parallel". Além disso, muitos pacotes do R que realizam rotinas demoradas têm facilidades para paralelizar, com o uso o "parallel". Em geral há um ou mais argumentos que informam o nome do cluster que você criou e que você quer usar para excutar a função. As orientações estarão na páginas de ajuda das funções que permitem isso.
+Veja mais informações na vinheta da biblioteca "parallel". Além disso, muitos pacotes do R que realizam rotinas demoradas têm facilidades para paralelizar, com o uso da biblioteca "parallel". As funções que permitem isso em geral têm um ou mais argumentos que informam o nome do "cluster" que você criou e que você quer usar para executar a função. As orientações estarão na páginas de ajuda das funções que permitem isso.
