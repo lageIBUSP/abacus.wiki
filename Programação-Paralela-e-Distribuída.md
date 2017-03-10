@@ -78,10 +78,11 @@ Você pode criar um "cluster" especificando a lista de hosts que você quer usar
 ```R
 library(pse)
 library(parallel)
-cl = makePSOCKcluster(machinefile("mpd.hosts")) (1) o número de processos deve ser menor ou igual ao máximo disponível pelo arquivo mpd.hosts, (2) a configuração --hostfile deve aparecer na linha de comando antes de -np.
+cl = makePSOCKcluster(machinefile("mpd.hosts"))
 ```
+Note que para usar os comandos acima (1) o número de processos deve ser menor ou igual ao máximo disponível pelo arquivo mpd.hosts, (2) a configuração --hostfile deve aparecer na linha de comando antes de -np. Para outras maneiras de criar clusters com o parallel veja as páginas de ajuda do pacote, especialmente a ajuda de "makeCluster".
 
-A forma mais simples de executar código distribuído é usando as funções "clusterCall" ou "parSapply" (e suas "irmãs" como o parLapply):
+Uma vez que você criou um "cluster" no R a forma mais simples de executar código distribuído é usando as funções "clusterCall" ou "parSapply" (e suas "irmãs" como o parLapply):
 
 ```R
 ret1 <- clusterCall(cl,rnorm,100,0,1)
@@ -103,4 +104,4 @@ Finalmente, é importante encerrar o uso dos recursos antes de encerrar a sessã
 stopCluster(cl)
 ```
 
-Veja mais informações na vinheta da biblioteca "parallel".
+Veja mais informações na vinheta da biblioteca "parallel". Além disso, muitos pacotes do R que realizam rotinas demoradas têm facilidades para paralelizar, com o uso o "parallel". Em geral há um ou mais argumentos que informam o nome do cluster que você criou e que você quer usar para excutar a função. As orientações estarão na páginas de ajuda das funções que permitem isso.
