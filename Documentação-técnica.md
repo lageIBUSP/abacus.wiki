@@ -18,11 +18,11 @@ O controle de usuários nos nós é feito por [[NIS|https://en.wikipedia.org/wik
   * Disco rígido interno de 1 Tb
 
 * Os nós abacus0000 a abacus0007 possuem:
-  * Processador Intel i7 com 8 cores @ 3.40 GHz
+  * Processador Intel Core i7-2600 (socket LGA1155) com 8 cores @ 3.40 GHz
   * 16 Gb de memória RAM (4x4G DDR3)
 
 * Os nós abacus0008 a abacus0023 possuem:
-  * Processador Intel Core 2 Quad com 4 cores @ 2.83 GHz
+  * Processador Intel Core i5-4590 (socket LGA1150) com 4 cores @ 2.83 GHz
   * 16 Gb de memória RAM (4x4G DDR3)
 
 O master, os nós e o switch estão todos instalados sobre no-breaks para evitar perda de dados com pequenas faltas de luz.
