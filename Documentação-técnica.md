@@ -21,9 +21,15 @@ O controle de usuários nos nós é feito por [[NIS|https://en.wikipedia.org/wik
   * Processador Intel Core i7-2600 (socket LGA1155) com 8 cores @ 3.40 GHz
   * 16 Gb de memória RAM (4x4G DDR3)
 
-* Os nós abacus0008 a abacus0023 possuem:
-  * Processador Intel Core i5-4590 (socket LGA1150) com 4 cores @ 2.83 GHz
+* Os nós abacus0008 a abacus0015 possuem:
+  * Processador Intel Core i5-4590 (socket LGA1150) com 4 cores @ 3.30 GHz
   * 16 Gb de memória RAM (4x4G DDR3)
+
+* Os nós abacus0016 a abacus0023 possuem:
+  * Processador Intel Core2 Quad Q9550 (socket LGA775) com 4 cores @ 2.83 GHz
+  * 8 Gb de memória RAM (4x2G DDR2)
+
+
 
 O master, os nós e o switch estão todos instalados sobre no-breaks para evitar perda de dados com pequenas faltas de luz.
 
