@@ -17,8 +17,7 @@ As máquinas do cluster ficam fisicamente localizadas na sala 107 do Departament
 A instalação do cluster foi feita por Tiago Sobreira e Fernando Portella de Luna Marques.
 
 A administração do cluster é feita por:
-* Andre Chalom (andrechalom@gmail.com)
 * Fernando P.L. Marques (fernando@ib.usp.br)
 * Paulo Inácio Knegt López de Prado (prado@ib.usp.br)
 
-Com a colaboração de Renato Mendes e Mali Salles.
+Com a colaboração de Renato Mendes, Mali Salles e Andre Chalom.
