@@ -20,7 +20,7 @@ O script cluster_stat pode ser usado para verificar quais nós estão em uso. El
 
 `cluster_stat`
 
-##wake
+## wake
 
 O script wake facilita o uso do Wake On Lan, enviando um comando para ligar os nós através da rede. Especifique um ou mais nós, da mesma forma que para o all, ou especifique "-a" para acordar todos os nós. Após enviar o wake, espere cerca de um minuto para acessar os nós desejados. **Note** que o script wake só está disponível no master.
 
